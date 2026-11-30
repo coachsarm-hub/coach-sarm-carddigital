@@ -401,15 +401,19 @@
 <button type="button" class="cs-chat-fab" id="csChatFab" aria-expanded="false" aria-controls="csChatPanel">💬 แชท Coach Sarm</button>
 <section class="cs-chat-panel" id="csChatPanel" aria-label="แชท Coach Sarm" hidden>
   <header class="cs-chat-head">
-    <div><strong>แชท Coach Sarm</strong><small>ค้นหาหลักสูตร รอบอบรม &amp; ข้อมูลติดต่อ</small></div>
-    <button type="button" class="cs-chat-close" id="csChatClose" aria-label="ปิดหน้าต่างแชท">×</button>
+    <div><strong>แชท Coach Sarm</strong><small>AI ผู้ช่วยตอบคำถาม หลักสูตร &amp; ความรู้ดิจิทัล</small></div>
+    <div style="display:flex;gap:.35rem;align-items:center">
+      <button type="button" class="cs-chat-close" id="csChatReset" aria-label="เริ่มบทสนทนาใหม่" title="เริ่มใหม่" style="font-size:.82rem">↺</button>
+      <button type="button" class="cs-chat-close" id="csChatClose" aria-label="ปิดหน้าต่างแชท">×</button>
+    </div>
   </header>
   <div class="cs-chat-body" id="csChatBody" aria-live="polite">
-    <div class="cs-msg bot">สวัสดีครับ! ผมคือผู้ช่วยแชท Coach Sarm สอบถามเรื่องหลักสูตรทั้ง 21 วิชา รอบที่เปิดอบรม หรือติดต่ออบรมองค์กรได้เลยครับ</div>
+    <div class="cs-msg bot">สวัสดีครับ! ผมคือผู้ช่วยแชท Coach Sarm ถามได้ทุกเรื่อง ทั้งหลักสูตรทั้ง 21 วิชา รอบอบรม หรือความรู้ด้าน AI &amp; Data ครับ</div>
   </div>
   <div class="cs-chat-chips" id="csChatChips">
     <button type="button" class="cs-chip" data-q="แนะนำหลักสูตร AI">แนะนำหลักสูตร AI</button>
     <button type="button" class="cs-chip" data-q="มีรอบไหนเปิดอบรมบ้าง">มีรอบไหนเปิดบ้าง</button>
+    <button type="button" class="cs-chip" data-q="Power BI ต่างจาก Excel อย่างไร">Power BI ต่างจาก Excel?</button>
     <button type="button" class="cs-chip" data-q="ติดต่ออบรมองค์กร In-house">ติดต่ออบรม In-house</button>
   </div>
   <form class="cs-chat-form" id="csChatForm">
@@ -859,6 +863,7 @@ const PRETEST_ENDPOINT='https://script.google.com/macros/s/AKfycbxPvKnJzBFR3BXCm
       const fab = document.getElementById('csChatFab');
       const panel = document.getElementById('csChatPanel');
       const closeBtn = document.getElementById('csChatClose');
+      const resetBtn = document.getElementById('csChatReset');
       const body = document.getElementById('csChatBody');
       const form = document.getElementById('csChatForm');
       const input = document.getElementById('csChatInput');
@@ -866,6 +871,7 @@ const PRETEST_ENDPOINT='https://script.google.com/macros/s/AKfycbxPvKnJzBFR3BXCm
       const chips = document.getElementById('csChatChips');
       if (!fab || !panel || !body || !form || !input) return;
 
+      let chatHistory = [];
       const escChat = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       function toggleChat(open) {
         panel.hidden = !open;
@@ -874,6 +880,11 @@ const PRETEST_ENDPOINT='https://script.google.com/macros/s/AKfycbxPvKnJzBFR3BXCm
       }
       fab.addEventListener('click', () => toggleChat(panel.hidden));
       if (closeBtn) closeBtn.addEventListener('click', () => toggleChat(false));
+      if (resetBtn) resetBtn.addEventListener('click', () => {
+        chatHistory = [];
+        body.innerHTML = '<div class="cs-msg bot">เริ่มบทสนทนาใหม่แล้วครับ สอบถามเรื่องหลักสูตร รอบอบรม หรือความรู้ด้าน AI &amp; Data ได้เลยครับ</div>';
+        input.focus();
+      });
 
       function appendMsg(role, text, courses) {
         const div = document.createElement('div');
@@ -921,24 +932,51 @@ const PRETEST_ENDPOINT='https://script.google.com/macros/s/AKfycbxPvKnJzBFR3BXCm
         appendMsg('user', question);
         input.value = '';
         sendBtn.disabled = true;
-        const thinking = appendMsg('bot', 'กำลังค้นหาคำตอบ...');
+        const thinking = appendMsg('bot', 'กำลังคิดคำตอบ...');
+        let replyText = '';
+        let replyCourses = [];
         try {
-          const res = await fetch(PRETEST_ENDPOINT + '?action=chat&q=' + encodeURIComponent(question));
+          const res = await fetch(PRETEST_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ formType: 'chat', q: question, history: chatHistory.slice(-6) }),
+            redirect: 'follow'
+          });
           const data = await res.json();
           thinking.remove();
           if (data && data.ok && data.reply) {
-            appendMsg('bot', data.reply, data.courses || []);
+            replyText = data.reply;
+            replyCourses = data.courses || [];
           } else {
             const fb = localSiteFallback(question);
-            appendMsg('bot', fb.reply, fb.courses);
+            replyText = fb.reply;
+            replyCourses = fb.courses;
           }
         } catch (err) {
-          thinking.remove();
-          const fb = localSiteFallback(question);
-          appendMsg('bot', fb.reply, fb.courses);
+          try {
+            const res2 = await fetch(PRETEST_ENDPOINT + '?action=chat&q=' + encodeURIComponent(question));
+            const data2 = await res2.json();
+            thinking.remove();
+            if (data2 && data2.ok && data2.reply) {
+              replyText = data2.reply;
+              replyCourses = data2.courses || [];
+            } else {
+              const fb = localSiteFallback(question);
+              replyText = fb.reply;
+              replyCourses = fb.courses;
+            }
+          } catch (err2) {
+            thinking.remove();
+            const fb = localSiteFallback(question);
+            replyText = fb.reply;
+            replyCourses = fb.courses;
+          }
         } finally {
           sendBtn.disabled = false;
         }
+        appendMsg('bot', replyText, replyCourses);
+        chatHistory.push({ role: 'user', text: question }, { role: 'bot', text: replyText });
+        if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
       }
 
       form.addEventListener('submit', e => {
