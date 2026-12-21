@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>แบบสรุปไอเดียและประเมินโปรเจกต์ | Coach Sam</title>
+  <meta name="description"
+    content="แบบสรุปไอเดียโปรเจกต์ 6 ขั้นตอนพร้อมตัวอย่างประโยคสรุปอัตโนมัติ และการประเมินความพร้อมก่อนลงมือสร้างจริง โดย Coach Sam">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c1c35">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="แบบสรุปไอเดียและประเมินโปรเจกต์ | Coach Sam">
+  <meta property="og:description" content="สรุปภาพรวมโปรเจกต์ที่อยากสร้างภายในหลักสูตร พร้อมประเมินความพร้อม 1–5 ดาว">
+  <meta property="og:image" content="https://coachsarm-hub.github.io/coach-sarm-carddigital/images/og-image.jpg">
+  <style>
+    :root {
+      --navy: #0c1c35;
+      --navy2: #142b4c;
+      --gold: #c7a55b;
+      --gold2: #ead9a9;
+      --ink: #172235;
+      --muted: #647087;
+      --line: #e4e8ee;
+      --bg: #f5f7fa;
+      --ok: #067647;
+      --warn: #b54708;
+      --accent: #3341a8
+    }
+
+    * { box-sizing: border-box }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      line-height: 1.65;
+      background: var(--bg)
+    }
+
+    a { color: inherit }
+
+    .topbar { background: var(--navy); color: #edf1f7; font-size: .82rem }
+
+    .wrap { width: min(980px, calc(100% - 32px)); margin: auto }
+
+    .topbar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .55rem 0;
+      gap: .8rem;
+      flex-wrap: wrap
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: .04em
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      object-fit: cover
+    }
+
+    .back-link {
+      color: var(--gold2);
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid #ffffff30;
+      padding: .34rem .75rem;
+      border-radius: 7px
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      color: #fff;
+      padding: 2rem 0 2.2rem;
+      border-bottom: 3px solid var(--gold)
+    }
+
+    .eyebrow {
+      color: var(--gold2);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 .3rem
+    }
+
+    h1 {
+      margin: 0 0 .45rem;
+      font: 600 clamp(1.45rem, 3.4vw, 2rem)/1.28 Georgia, 'Times New Roman', serif;
+      color: #fff
+    }
+
+    .hero p { margin: 0; color: #d6e0ef; max-width: 720px; font-size: .95rem }
+
+    main { padding: 1.5rem 0 3rem }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.35rem;
+      box-shadow: 0 10px 30px #0c1c350a;
+      margin-bottom: 1.25rem
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-bottom: 1rem
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap
+    }
+
+    .pill-hint {
+      font-size: .76rem;
+      font-weight: 700;
+      padding: .2rem .65rem;
+      border-radius: 999px;
+      background: #eef0ff;
+      color: #3f4898
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: .85rem;
+      margin-bottom: 1rem
+    }
+
+    .field { display: flex; flex-direction: column; gap: .3rem }
+
+    .field label { font-size: .86rem; font-weight: 700; color: var(--navy) }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: .68rem .85rem;
+      border: 1px solid #cfd6e0;
+      border-radius: 10px;
+      font: inherit;
+      font-size: .94rem;
+      background: #fff;
+      color: var(--ink)
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid #c7a55b55;
+      border-color: var(--gold)
+    }
+
+    .step-list { display: flex; flex-direction: column; gap: .9rem; margin: .8rem 0 1.2rem }
+
+    .step-box { display: flex; flex-direction: column; gap: .35rem }
+
+    .step-box label {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .step-box input {
+      width: 100%;
+      padding: .75rem .92rem;
+      border: 1px solid #d2d8e2;
+      border-radius: 10px;
+      font: inherit;
+      font-size: .95rem;
+      color: var(--ink);
+      background: #fcfdff
+    }
+
+    .step-box input:focus {
+      outline: 2px solid #3341a82e;
+      border-color: #505cc4;
+      background: #fff
+    }
+
+    .preview-card {
+      background: #f3f4ff;
+      border: 1px solid #d8dcf8;
+      border-left: 4px solid #4d58c8;
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0
+    }
+
+    .preview-label {
+      font-size: .82rem;
+      font-weight: 700;
+      color: #464fa8;
+      margin-bottom: .35rem
+    }
+
+    .preview-text {
+      font-size: .97rem;
+      line-height: 1.8;
+      color: #1c2440;
+      margin: 0
+    }
+
+    .hl {
+      font-weight: 700;
+      color: #2c3592;
+      border-bottom: 1.5px dashed #6b74cc;
+      padding: 0 2px
+    }
+
+    .hl-empty {
+      color: #8891a8;
+      border-bottom: 1.5px dashed #c1c8d8;
+      padding: 0 6px;
+      font-weight: 500
+    }
+
+    .example-box {
+      background: #f7f8fb;
+      border: 1px solid #e2e6ee;
+      border-radius: 10px;
+      padding: .85rem 1rem;
+      font-size: .87rem;
+      color: #4b556a;
+      margin-bottom: 1.2rem
+    }
+
+    .example-box u { text-decoration-style: dotted; text-underline-offset: 3px }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 1.35rem 0 1.1rem
+    }
+
+    .sub-head {
+      margin: 0 0 .25rem;
+      font-size: 1rem;
+      color: var(--navy);
+      font-weight: 700
+    }
+
+    .sub-desc { margin: 0 0 .85rem; font-size: .84rem; color: var(--muted) }
+
+    .criteria-list { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1.1rem }
+
+    .crit-item {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: .82rem .95rem;
+      background: #fafbfd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .8rem;
+      flex-wrap: wrap
+    }
+
+    .crit-title { font-weight: 650; font-size: .92rem; color: var(--navy); flex: 1 1 280px }
+
+    .stars-wrap { display: inline-flex; align-items: center; gap: .22rem }
+
+    .star-btn {
+      border: 1px solid #d5dce6;
+      background: #fff;
+      color: #c2cad6;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: .14s;
+      display: inline-grid;
+      place-items: center
+    }
+
+    .star-btn.on {
+      color: #e2a21b;
+      background: #fff9eb;
+      border-color: #e7c677
+    }
+
+    .star-btn:hover { transform: translateY(-1px); border-color: var(--gold) }
+
+    .star-label { min-width: 78px; text-align: right; font-size: .78rem; font-weight: 700; color: var(--navy) }
+
+    .btn-row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: .68rem 1.15rem;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .38rem
+    }
+
+    .btn-gold { background: var(--gold); color: var(--navy) }
+
+    .btn-navy { background: var(--navy); color: #fff }
+
+    .btn-light { background: #fff; color: var(--navy); border-color: #cbd3de }
+
+    .btn:disabled { opacity: .6; cursor: wait }
+
+    .result-banner {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      background: #ecfdf3;
+      border: 1px solid #abefc6;
+      color: #065f46;
+      font-size: .92rem
+    }
+
+    .result-banner.err {
+      background: #fef3f2;
+      border-color: #fecdca;
+      color: #b42318
+    }
+
+    .toolbar { display: flex; gap: .65rem; flex-wrap: wrap; margin-bottom: .85rem }
+
+    .toolbar input,
+    .toolbar select {
+      padding: .52rem .75rem;
+      border: 1px solid #cbd3de;
+      border-radius: 8px;
+      font: inherit;
+      font-size: .86rem;
+      background: #fff
+    }
+
+    .toolbar input { flex: 1 1 220px }
+
+    .idea-grid { display: grid; gap: .85rem }
+
+    .idea-item {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: .95rem 1.05rem;
+      background: #fff
+    }
+
+    .idea-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: .6rem;
+      flex-wrap: wrap;
+      margin-bottom: .35rem
+    }
+
+    .badge {
+      display: inline-block;
+      padding: .16rem .55rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 700;
+      background: #eef2f7;
+      color: var(--navy)
+    }
+
+    .badge-ok { background: #ecfdf3; color: #067647; border: 1px solid #abefc6 }
+
+    .badge-warn { background: #fffaeb; color: #b54708; border: 1px solid #fedf89 }
+
+    .footer {
+      background: var(--navy);
+      color: #c9d4e5;
+      font-size: .84rem;
+      padding: 1.25rem 0
+    }
+
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .6rem
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/coach-sam.jpg" alt="Coach Sam">
+        <span>COACH SAM · DIGITAL &amp; AI ACADEMY</span>
+      </a>
+      <a class="back-link" href="index.html">← กลับหน้าหลัก</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PROJECT IDEA &amp; READINESS</p>
+      <h1>แบบสรุปไอเดียและประเมินโปรเจกต์</h1>
+      <p>สรุปภาพรวมโปรเจกต์ที่คุณอยากสร้างภายในหลักสูตรให้ครบทั้ง 6 องค์ประกอบ พร้อมประเมินความพร้อมของตนเองก่อนส่งให้วิทยากรตรวจสอบและอนุมัติ</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- FORM CARD -->
+    <section class="card" id="ideaFormCard">
+      <div class="card-head">
+        <h2>แบบสรุปไอเดียโปรเจกต์ <span class="pill-hint" id="fillHint">เติมข้อความให้ครบ 0/6</span></h2>
+        <button type="button" class="btn btn-light" id="toggleListBtn" style="padding:.44rem .85rem;font-size:.82rem">💡 ดูรายการไอเดียโปรเจกต์เพื่อนร่วมรุ่น</button>
+      </div>
+
+      <form id="projectIdeaForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="piCourse">หลักสูตรที่เข้าอบรม *</label>
+            <select id="piCourse" required></select>
+          </div>
+          <div class="field">
+            <label for="piLearner">ชื่อ-สกุล ผู้อบรม / ชื่อทีม *</label>
+            <input type="text" id="piLearner" placeholder="กรอกชื่อ-นามสกุลจริง หรือชื่อทีม" required>
+          </div>
+        </div>
+
+        <div class="step-list">
+          <div class="step-box">
+            <label for="p1">1. ฉันอยากพัฒนาระบบ ...</label>
+            <input type="text" id="p1" placeholder="เช่น ส่งเมลอัตโนมัติ / ช่วยคัดแยกคำขอซ่อม" required>
+          </div>
+          <div class="step-box">
+            <label for="p2">2. เพื่อช่วย ...</label>
+            <input type="text" id="p2" placeholder="เช่น ลดเวลาการเข้าไปตรวจอีเมล และส่งที่ล่าช้า" required>
+          </div>
+          <div class="step-box">
+            <label for="p3">3. ระบบจะรับข้อมูลจาก ...</label>
+            <input type="text" id="p3" placeholder="เช่น อีเมลลูกค้า / แบบฟอร์ม Google Form" required>
+          </div>
+          <div class="step-box">
+            <label for="p4">4. และให้ผลลัพธ์เป็น ...</label>
+            <input type="text" id="p4" placeholder="เช่น ตารางสรุปใน Google Sheet พร้อมแจ้งเตือน" required>
+          </div>
+          <div class="step-box">
+            <label for="p5">5. ฉันจะวัดผลความสำเร็จจาก ...</label>
+            <input type="text" id="p5" placeholder="เช่น ความถูกต้องและความแม่นยำในการจัดหมวดหมู่" required>
+          </div>
+          <div class="step-box">
+            <label for="p6">6. และจะให้คนตรวจสอบก่อนระบบ ...</label>
+            <input type="text" id="p6" placeholder="เช่น รับ-ส่ง ด้วยอีเมลจริง / ส่งงานให้ช่าง" required>
+          </div>
+        </div>
+
+        <div class="preview-card" aria-live="polite">
+          <div class="preview-label">✨ ตัวอย่างประโยคสรุปของคุณ</div>
+          <p class="preview-text" id="livePreview"></p>
+        </div>
+
+        <div class="example-box">
+          <strong>ตัวอย่าง:</strong> “ฉันอยากพัฒนาระบบ<u>ช่วยคัดแยกคำขอซ่อม</u> เพื่อช่วย<u>ลดเวลาตรวจอีเมล</u> ระบบจะรับข้อมูลจาก<u>ข้อความจำลอง</u> และให้ผลลัพธ์เป็น<u>ประเภทงานพร้อมสรุปข้อมูล</u> ฉันจะวัดผลจาก<u>ความถูกต้องในการจัดหมวดหมู่</u> และจะให้คนตรวจสอบก่อนระบบ<u>ส่งงานให้ช่าง</u>”
+        </div>
+
+        <div class="btn-row" style="margin-bottom:.6rem">
+          <button type="button" class="btn btn-light" id="copySummaryBtn" style="padding:.5rem .9rem;font-size:.83rem">📋 คัดลอกประโยคสรุป</button>
+          <button type="button" class="btn btn-light" id="copyPromptBtn" style="padding:.5rem .9rem;font-size:.83rem">🤖 คัดลอกเป็น Prompt สำหรับ AI</button>
+          <button type="button" class="btn btn-light" id="clearFormBtn" style="padding:.5rem .9rem;font-size:.83rem">ล้างข้อความ</button>
+          <span id="copyStatus" style="font-size:.8rem;color:var(--ok);font-weight:600"></span>
+        </div>
+
+        <hr class="section-divider">
+
+        <h3 class="sub-head">⭐ ประเมินความพร้อมของไอเดียโปรเจกต์ตนเอง (1–5 ดาว)</h3>
+        <p class="sub-desc">ให้คะแนนความชัดเจนของโปรเจกต์ในแต่ละด้านก่อนส่งให้วิทยากรตรวจสอบ</p>
+
+        <div class="criteria-list" id="readinessList"></div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-gold" id="submitIdeaBtn">✅ ส่งแบบสรุปและประเมินโปรเจกต์</button>
+        </div>
+
+        <div id="submitResult" class="result-banner" hidden></div>
+      </form>
+    </section>
+
+    <!-- CLASSMATE LIST CARD -->
+    <section class="card" id="ideaListCard" hidden>
+      <div class="card-head">
+        <h2>💡 รายการไอเดียโปรเจกต์เพื่อนร่วมรุ่น</h2>
+        <button type="button" class="btn btn-light" id="backToIdeaFormBtn" style="padding:.44rem .85rem;font-size:.82rem">← กลับไปหน้ากรอกไอเดีย</button>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="ideaSearch" placeholder="ค้นหา ชื่อ, ชื่อระบบ, หลักสูตร...">
+        <select id="ideaCourseFilter"><option value="">ทุกหลักสูตร</option></select>
+        <button type="button" class="btn btn-navy" id="refreshIdeasBtn" style="padding:.5rem .9rem;font-size:.84rem">↻ โหลดล่าสุด</button>
+      </div>
+      <div class="idea-grid" id="ideaGrid">
+        <p style="text-align:center;color:var(--muted)">กำลังโหลดรายการ...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 Coach Sam · Digital &amp; AI Academy</span>
+      <a href="index.html#home" style="color:var(--gold2);text-decoration:none">กลับหน้าหลัก ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxd0pEaTWvFnAGU4Cv3FdW-oyiye7c6OwSAh1c6L3CpOj7S1RuLSZjhmb-Fl3zsUAsNAQ/exec';
+    const COURSES = [
+      { code: '0920014220601', name: 'การบริหารโครงการพัฒนาซอฟต์แวร์' },
+      { code: '10120014220115', name: 'AI Assisted Coding Fundamentals พัฒนานวัตกรรมดิจิทัล' },
+      { code: '0920224190208', name: 'การเขียนโปรแกรมประมวลผลภาพและเทคโนโลยีปัญญาประดิษฐ์' },
+      { code: '0920084220103', name: 'การพัฒนาเว็ปแอปพลิเคชัน ระดับ 1' },
+      { code: '0920084220104', name: 'การพัฒนาเว็ปแอปพลิเคชัน ระดับ 2' },
+      { code: '0920084220105', name: 'การพัฒนาเว็ปแอปพลิเคชัน ระดับ 3' },
+      { code: '0920224220118', name: 'การพัฒนา Web E-Comerce ร้านค้าออนไลน์' },
+      { code: '0920224220110', name: 'การสร้างแอพพลิเคชั่นเพื่อการท่องเที่ยว' },
+      { code: '0920014220305', name: 'การออกแบบประสบการณ์ผู้ใช้และส่วนติดต่อผู้ใช้ (UX-UI)' },
+      { code: '10120014220103', name: 'การพัฒนาโปรแกรม Web Application ด้วย React' },
+      { code: '10020084220605', name: 'โปรแกรมภาษา JavaScript สำหรับการพัฒนาเว็บไซต์' },
+      { code: '10120014220610', name: 'การประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพงานเอกสารและการสื่อสาร' },
+      { code: '2220017230213', name: 'Content Marketing และ การขายออนไลน์ด้วยเทคโนโลยีปัญญาประดิษฐ์ (AI)' },
+      { code: '50200172304104', name: 'การทำธุรกิจผ่านเครือข่ายออนไลน์' },
+      { code: '0920014220605', name: 'การวิเคราะห์ข้อมูลด้วยโปรแกรม Power BI' },
+      { code: '0920014220405', name: 'การวิเคราะห์ข้อมูลด้วย Excel และ Power BI' },
+      { code: '2220017320213', name: 'เทคโนโลยีปัญญาประดิษฐ์สําหรับธุรกิจท่องเที่ยวและบริการ(AI for Hospitality and Tourism)' },
+      { code: '0920224220116', name: 'ยกระดับ การใช้ Google Application เพื่อธุรกิจ (Using of Google Application for Business)' },
+      { code: '0920014220406', name: 'การใช้ Microsoft AI Skills for Everyone (สำหรับองค์กรและภาคธุรกิจ)' },
+      { code: '10120014220801', name: 'การใช้งาน Generative AI ในองค์กรและภาคธุรกิจ' },
+      { code: '10120014220504', name: 'กฎหมายดิจิทัลสำหรับผู้ใช้งานทั่วไป' }
+    ];
+
+    const READINESS_ITEMS = [
+      'ความชัดเจนของโจทย์และปัญหาที่ต้องการแก้ไข',
+      'ความเป็นไปได้ของข้อมูลนำเข้า (Input) และผลลัพธ์ (Output)',
+      'ตัวชี้วัดความสำเร็จสามารถตรวจสอบได้จริง',
+      'จุดตรวจสอบความปลอดภัยโดยคน (Human-in-the-loop) ชัดเจน'
+    ];
+    const STAR_TEXTS = { 1: '1 ดาว · ปรับเพิ่ม', 2: '2 ดาว · พอใช้', 3: '3 ดาว · ปานกลาง', 4: '4 ดาว · ดี', 5: '5 ดาว · พร้อมมาก' };
+    let selfStars = READINESS_ITEMS.map(() => 0);
+    let remoteIdeas = [];
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    (function initCourses() {
+      const sel = document.getElementById('piCourse');
+      const fil = document.getElementById('ideaCourseFilter');
+      const opts = COURSES.map(c => `<option value="${esc(c.code)}">${esc(c.code)} · ${esc(c.name)}</option>`).join('');
+      sel.innerHTML = '<option value="">-- เลือกหลักสูตรที่เข้าอบรม --</option>' + opts + '<option value="CUSTOM">CUSTOM · หลักสูตรอื่นๆ</option>';
+      fil.innerHTML = '<option value="">ทุกหลักสูตร</option>' + opts + '<option value="CUSTOM">CUSTOM</option>';
+      const qCourse = new URLSearchParams(location.search).get('course');
+      sel.value = (qCourse && COURSES.some(c => c.code === qCourse)) ? qCourse : COURSES[1].code;
+    })();
+
+    function getFields() {
+      return ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].map(id => document.getElementById(id).value.trim());
+    }
+
+    function buildSummaryPlain(vals) {
+      const [p1, p2, p3, p4, p5, p6] = vals;
+      return `ฉันอยากพัฒนาระบบ ${p1 || '...'} เพื่อช่วย ${p2 || '...'} ระบบจะรับข้อมูลจาก ${p3 || '...'} และให้ผลลัพธ์เป็น ${p4 || '...'} ฉันจะวัดผลความสำเร็จจาก ${p5 || '...'} และจะให้คนตรวจสอบก่อนระบบ ${p6 || '...'}`;
+    }
+
+    function updatePreview() {
+      const vals = getFields();
+      const filled = vals.filter(Boolean).length;
+      const hint = document.getElementById('fillHint');
+      hint.textContent = filled === 6 ? 'เติมครบทั้ง 6 ข้อแล้ว ✓' : `เติมข้อความให้ครบ ${filled}/6`;
+      const span = v => v ? `<span class="hl">${esc(v)}</span>` : `<span class="hl-empty">...</span>`;
+      document.getElementById('livePreview').innerHTML =
+        `ฉันอยากพัฒนาระบบ ${span(vals[0])} เพื่อช่วย ${span(vals[1])} ระบบจะรับข้อมูลจาก ${span(vals[2])} และให้ผลลัพธ์เป็น ${span(vals[3])} ฉันจะวัดผลความสำเร็จจาก ${span(vals[4])} และจะให้คนตรวจสอบก่อนระบบ ${span(vals[5])}`;
+    }
+
+    ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePreview);
+    });
+
+    function renderReadiness() {
+      const box = document.getElementById('readinessList');
+      box.innerHTML = READINESS_ITEMS.map((label, idx) => {
+        const val = selfStars[idx] || 0;
+        return `
+          <div class="crit-item">
+            <div class="crit-title">${idx + 1}. ${esc(label)}</div>
+            <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+              <div class="stars-wrap" role="group" aria-label="ประเมินข้อ ${idx + 1}">
+                ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star-btn ${val >= n ? 'on' : ''}" onclick="setStar(${idx},${n})" aria-label="${n} ดาว">★</button>`).join('')}
+              </div>
+              <span class="star-label">${val ? STAR_TEXTS[val] : 'ยังไม่เลือก'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.setStar = function (idx, val) {
+      selfStars[idx] = val;
+      renderReadiness();
+    };
+
+    async function copyText(text, msg) {
+      const st = document.getElementById('copyStatus');
+      try {
+        await navigator.clipboard.writeText(text);
+        st.textContent = msg;
+        setTimeout(() => { st.textContent = ''; }, 2500);
+      } catch (e) {
+        prompt('คัดลอกข้อความด้านล่าง:', text);
+      }
+    }
+
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      copyText(buildSummaryPlain(getFields()), 'คัดลอกประโยคสรุปแล้ว ✓');
+    });
+
+    document.getElementById('copyPromptBtn').addEventListener('click', () => {
+      const vals = getFields();
+      const promptText = `ช่วยออกแบบโครงสร้างระบบ ขั้นตอนการทำงาน (Workflow) และโค้ดเริ่มต้นสำหรับโปรเจกต์ต่อไปนี้:\n${buildSummaryPlain(vals)}\n\nกรุณาเสนอ:\n1. สถาปัตยกรรมและเครื่องมือที่เหมาะสม\n2. โครงสร้างข้อมูล Input / Output\n3. วิธีทดสอบวัดผลตามตัวชี้วัด\n4. จุดที่ให้มนุษย์ตรวจสอบความปลอดภัยก่อนใช้งานจริง`;
+      copyText(promptText, 'คัดลอก Prompt สำหรับ AI แล้ว ✓');
+    });
+
+    document.getElementById('clearFormBtn').addEventListener('click', () => {
+      ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].forEach(id => { document.getElementById(id).value = ''; });
+      selfStars = READINESS_ITEMS.map(() => 0);
+      updatePreview();
+      renderReadiness();
+    });
+
+    document.getElementById('projectIdeaForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const resBox = document.getElementById('submitResult');
+      resBox.hidden = true;
+      resBox.className = 'result-banner';
+
+      const vals = getFields();
+      if (vals.some(v => !v)) {
+        resBox.hidden = false;
+        resBox.className = 'result-banner err';
+        resBox.textContent = 'กรุณากรอกแบบสรุปไอเดียโปรเจกต์ให้ครบทั้ง 6 ข้อก่อนส่งครับ';
+        return;
+      }
+
+      if (selfStars.some(s => !s || s < 1)) {
+        resBox.hidden = false;
+        resBox.className = 'result-banner err';
+        resBox.textContent = 'กรุณากดให้ดาวประเมินความพร้อมของไอเดียให้ครบทั้ง 4 ด้านครับ';
+        return;
+      }
+
+      const code = document.getElementById('piCourse').value || 'CUSTOM';
+      const found = COURSES.find(c => c.code === code);
+      const btn = document.getElementById('submitIdeaBtn');
+      btn.disabled = true;
+
+      const payload = {
+        formType: 'project_idea',
+        responseMode: 'json',
+        requestId: 'IDEA-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+        courseCode: code,
+        courseName: found ? found.name : 'หลักสูตรอื่นๆ',
+        learnerName: document.getElementById('piLearner').value.trim(),
+        p1: vals[0], p2: vals[1], p3: vals[2], p4: vals[3], p5: vals[4], p6: vals[5],
+        stars: selfStars.slice()
+      };
+
+      try {
+        const r = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await r.json();
+        if (!data || !data.ok) throw new Error((data && data.message) || 'บันทึกข้อมูลไม่สำเร็จ');
+
+        resBox.hidden = false;
+        resBox.innerHTML = `<strong>ส่งแบบสรุปไอเดียโปรเจกต์เรียบร้อยแล้ว!</strong><br>
+          ผู้ส่ง: <strong>${esc(payload.learnerName)}</strong> · ค่าเฉลี่ยความพร้อมตนเอง: <strong>⭐ ${data.avgSelf}/5</strong> · สถานะ: <strong>${esc(data.approvalStatus)}</strong><br>
+          <span style="font-size:.86rem">${esc(data.summaryText)}</span>`;
+      } catch (err) {
+        resBox.hidden = false;
+        resBox.className = 'result-banner err';
+        resBox.textContent = 'เกิดข้อผิดพลาด: ' + (err.message || err);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function loadProjectIdeas() {
+      const grid = document.getElementById('ideaGrid');
+      grid.innerHTML = '<p style="text-align:center;color:var(--muted)">กำลังโหลดรายการ...</p>';
+      try {
+        const r = await fetch(ENDPOINT + '?action=project_ideas');
+        const data = await r.json();
+        remoteIdeas = (data && data.ok && Array.isArray(data.rows)) ? data.rows : [];
+        renderIdeasList();
+      } catch (e) {
+        grid.innerHTML = '<p style="text-align:center;color:#b42318">โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง</p>';
+      }
+    }
+
+    function renderIdeasList() {
+      const q = document.getElementById('ideaSearch').value.trim().toLowerCase();
+      const code = document.getElementById('ideaCourseFilter').value;
+      const list = remoteIdeas.filter(r =>
+        (!code || r.code === code) &&
+        (!q || `${r.learnerName} ${r.systemName} ${r.summaryText} ${r.courseName} ${r.code}`.toLowerCase().includes(q))
+      );
+      const grid = document.getElementById('ideaGrid');
+      if (!list.length) {
+        grid.innerHTML = '<p style="text-align:center;color:var(--muted)">ยังไม่มีรายการไอเดียโปรเจกต์ที่ตรงกับเงื่อนไข</p>';
+        return;
+      }
+      grid.innerHTML = list.map(r => {
+        const cls = r.approvalStatus === 'อนุมัติให้ลงมือสร้าง' ? 'badge-ok'
+          : (r.approvalStatus === 'แนะนำปรับปรุงขอบเขต' ? 'badge-warn' : 'badge');
+        return `
+          <article class="idea-item">
+            <div class="idea-top">
+              <div>
+                <strong>${esc(r.systemName || 'โปรเจกต์ไม่ระบุชื่อ')}</strong>
+                <div style="font-size:.8rem;color:var(--muted)">โดย <strong>${esc(r.learnerName)}</strong> · ${esc(r.code)} ${esc(r.courseName)}</div>
+              </div>
+              <span class="badge ${cls}">${esc(r.approvalStatus)}</span>
+            </div>
+            <p style="margin:.45rem 0 0;font-size:.9rem;color:#2c374d">${esc(r.summaryText)}</p>
+            <div style="margin-top:.35rem;font-size:.76rem;color:var(--muted)">ส่งเมื่อ: ${esc(r.submittedAt || '-')}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('toggleListBtn').addEventListener('click', () => {
+      document.getElementById('ideaFormCard').hidden = true;
+      document.getElementById('ideaListCard').hidden = false;
+      loadProjectIdeas();
+    });
+    document.getElementById('backToIdeaFormBtn').addEventListener('click', () => {
+      document.getElementById('ideaListCard').hidden = true;
+      document.getElementById('ideaFormCard').hidden = false;
+    });
+    document.getElementById('refreshIdeasBtn').addEventListener('click', loadProjectIdeas);
+    document.getElementById('ideaSearch').addEventListener('input', renderIdeasList);
+    document.getElementById('ideaCourseFilter').addEventListener('change', renderIdeasList);
+
+    updatePreview();
+    renderReadiness();
+  </script>
+</body>
+
+</html>
