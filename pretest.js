@@ -1,6 +1,6 @@
 /* Coach Sam Pre-Test Shared Module (v3.5) */
 (function () {
-  const PRETEST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxd0pEaTWvFnAGU4Cv3FdW-oyiye7c6OwSAh1c6L3CpOj7S1RuLSZjhmb-Fl3zsUAsNAQ/exec';
+  const PRETEST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxjSkJsSQWJitjoWzuWKhgKDsR0GzEY2XrH617iT7omy7w_fBXmhHWQ2qho9hpZNY80/exec';
   const PRETEST_GROUPS={
 project:[
 ['วงจรโครงการพัฒนาซอฟต์แวร์โดยทั่วไปเริ่มจากอะไร',['วางแผนโครงการ','ปิดโครงการ','ส่งมอบระบบ','บำรุงรักษา']],
