@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ประเมินผลการทำใบงาน (1-5 ดาว) | Coach Sam</title>
+  <meta name="description"
+    content="แบบฟอร์มสำหรับผู้เข้าอบรมประเมินผลสำเร็จของใบงานหลังการทดสอบจริง (1-5 ดาว) ส่งเข้าระบบตรวจเช็คใบงานผู้เรียน Coach Sam">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c1c35">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ประเมินผลการทำใบงาน (1-5 ดาว) | Coach Sam">
+  <meta property="og:description" content="ประเมินผลสำเร็จของใบงานหลังการทดสอบการทำงานจริง ส่งเข้าระบบตรวจเช็คใบงานผู้เรียน">
+  <meta property="og:image" content="https://coachsarm-hub.github.io/coach-sarm-carddigital/images/og-image.jpg">
+  <style>
+    :root {
+      --navy: #0c1c35;
+      --navy2: #142b4c;
+      --gold: #c7a55b;
+      --gold2: #ead9a9;
+      --ink: #172235;
+      --muted: #647087;
+      --line: #e4e8ee;
+      --bg: #f5f7fa;
+      --ok: #067647;
+      --warn: #b54708
+    }
+
+    * { box-sizing: border-box }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      line-height: 1.65;
+      background: var(--bg)
+    }
+
+    a { color: inherit }
+
+    .topbar { background: var(--navy); color: #edf1f7; font-size: .82rem }
+
+    .wrap { width: min(1020px, calc(100% - 32px)); margin: auto }
+
+    .topbar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .55rem 0;
+      gap: .8rem;
+      flex-wrap: wrap
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: .04em
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      object-fit: cover
+    }
+
+    .back-link {
+      color: var(--gold2);
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid #ffffff30;
+      padding: .34rem .75rem;
+      border-radius: 7px
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      color: #fff;
+      padding: 2rem 0 2.3rem;
+      border-bottom: 3px solid var(--gold)
+    }
+
+    .eyebrow {
+      color: var(--gold2);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 .3rem
+    }
+
+    h1 {
+      margin: 0 0 .45rem;
+      font: 600 clamp(1.45rem, 3.4vw, 2rem)/1.28 Georgia, 'Times New Roman', serif;
+      color: #fff
+    }
+
+    .hero p { margin: 0; color: #d6e0ef; max-width: 720px; font-size: .95rem }
+
+    main { padding: 1.5rem 0 3rem }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.35rem;
+      box-shadow: 0 10px 30px #0c1c350a;
+      margin-bottom: 1.25rem
+    }
+
+    .card h2 {
+      margin: 0 0 .9rem;
+      font-size: 1.1rem;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: .85rem;
+      margin-bottom: 1rem
+    }
+
+    .field { display: flex; flex-direction: column; gap: .3rem }
+
+    .field label { font-size: .84rem; font-weight: 700; color: var(--navy) }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: .62rem .78rem;
+      border: 1px solid #cbd3de;
+      border-radius: 9px;
+      font: inherit;
+      font-size: .92rem;
+      background: #fff;
+      color: var(--ink)
+    }
+
+    .field textarea { min-height: 76px; resize: vertical }
+
+    .criteria-list { display: flex; flex-direction: column; gap: .75rem; margin: .9rem 0 1.2rem }
+
+    .crit-item {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: .9rem 1rem;
+      background: #fafbfd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .85rem;
+      flex-wrap: wrap
+    }
+
+    .crit-title { font-weight: 650; font-size: .94rem; color: var(--navy); flex: 1 1 280px }
+
+    .crit-sub { display: block; font-size: .78rem; color: var(--muted); font-weight: 400; margin-top: .15rem }
+
+    .stars-wrap { display: inline-flex; align-items: center; gap: .25rem }
+
+    .star-btn {
+      border: 1px solid #d5dce6;
+      background: #fff;
+      color: #c2cad6;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: .14s;
+      display: inline-grid;
+      place-items: center
+    }
+
+    .star-btn.on {
+      color: #e2a21b;
+      background: #fff9eb;
+      border-color: #e7c677
+    }
+
+    .star-btn:hover { transform: translateY(-1px); border-color: var(--gold) }
+
+    .star-label {
+      min-width: 82px;
+      text-align: right;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .summary-box {
+      background: linear-gradient(135deg, #f8fafd, #faf6ea);
+      border: 1.5px solid var(--gold2);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: .75rem;
+      margin-bottom: 1rem
+    }
+
+    .sum-item small { display: block; font-size: .76rem; color: var(--muted) }
+
+    .sum-item strong { font-size: 1.25rem; color: var(--navy) }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: .72rem 1.25rem;
+      font: inherit;
+      font-size: .94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem
+    }
+
+    .btn-gold { background: var(--gold); color: var(--navy) }
+
+    .btn-navy { background: var(--navy); color: #fff }
+
+    .btn-light { background: #fff; color: var(--navy); border-color: #cbd3de }
+
+    .btn:disabled { opacity: .6; cursor: wait }
+
+    .result-banner {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      background: #ecfdf3;
+      border: 1px solid #abefc6;
+      color: #065f46;
+      font-size: .92rem
+    }
+
+    .result-banner.err {
+      background: #fef3f2;
+      border-color: #fecdca;
+      color: #b42318
+    }
+
+    .toolbar { display: flex; gap: .65rem; flex-wrap: wrap; margin-bottom: .85rem }
+
+    .toolbar input,
+    .toolbar select {
+      padding: .52rem .75rem;
+      border: 1px solid #cbd3de;
+      border-radius: 8px;
+      font: inherit;
+      font-size: .86rem;
+      background: #fff
+    }
+
+    .toolbar input { flex: 1 1 220px }
+
+    .table-wrap { overflow: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 10px }
+
+    table { width: 100%; border-collapse: collapse; font-size: .84rem; text-align: left }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--navy);
+      color: #fff;
+      padding: .6rem .75rem;
+      white-space: nowrap
+    }
+
+    td { padding: .58rem .75rem; border-bottom: 1px solid var(--line) }
+
+    .badge {
+      display: inline-block;
+      padding: .16rem .5rem;
+      border-radius: 999px;
+      font-size: .76rem;
+      font-weight: 700
+    }
+
+    .badge-ok { background: #ecfdf3; color: #067647; border: 1px solid #abefc6 }
+
+    .badge-warn { background: #fffaeb; color: #b54708; border: 1px solid #fedf89 }
+
+    .footer {
+      background: var(--navy);
+      color: #c9d4e5;
+      font-size: .84rem;
+      padding: 1.25rem 0
+    }
+
+    .footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .6rem
+    }
+
+    @media(max-width:560px) {
+      .star-btn { width: 36px; height: 36px; font-size: 1.2rem }
+      .crit-item { padding: .75rem }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/coach-sam.jpg" alt="Coach Sam">
+        <span>COACH SAM · DIGITAL &amp; AI ACADEMY</span>
+      </a>
+      <a class="back-link" href="index.html">← กลับหน้าหลัก</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">WORKSHEET SELF-ASSESSMENT (1–5 STARS)</p>
+      <h1>แบบฟอร์มประเมินผลการทำใบงาน (สำหรับผู้เข้าร่วมอบรม)</h1>
+      <p>ประเมินผลงานของตนเองหลังจากทดสอบการทำงานจริง ว่าทำงานได้ตรงตามวัตถุประสงค์ของใบงานหรือไม่ ระบบจะคำนวณคะแนนเทียบกับคะแนนเต็มหัวข้อหลัก และส่งเข้าสู่ทะเบียนตรวจเช็คใบงานผู้เรียนโดยอัตโนมัติ</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- FORM SECTION -->
+    <section class="card" id="evalFormCard">
+      <h2>
+        <span>⭐ ประเมินผลการทำใบงานด้วยตนเอง</span>
+        <button type="button" class="btn btn-light" id="toggleStatusBtn" style="padding:.45rem .85rem;font-size:.82rem">📋 ดูทะเบียนสถานะการส่งใบงาน</button>
+      </h2>
+
+      <form id="wsSelfForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="wsCourse">1. หลักสูตรหลักที่เข้าอบรม *</label>
+            <select id="wsCourse" required></select>
+          </div>
+          <div class="field">
+            <label for="wsTemplateSelect">2. หัวข้อใบงาน *</label>
+            <select id="wsTemplateSelect" required></select>
+          </div>
+          <div class="field" id="customTitleWrap" hidden>
+            <label for="wsCustomTitle">ระบุชื่อหัวข้อใบงาน *</label>
+            <input type="text" id="wsCustomTitle" placeholder="เช่น ใบงานที่ 1: ทดสอบสร้าง Prompt / เว็บไซต์">
+          </div>
+          <div class="field">
+            <label for="wsLearnerName">3. ชื่อ-สกุล ผู้เข้าร่วมอบรม *</label>
+            <input type="text" id="wsLearnerName" placeholder="กรอกชื่อ-นามสกุลจริง" required>
+          </div>
+        </div>
+
+        <div class="criteria-list" id="criteriaList"></div>
+
+        <div class="summary-box" aria-live="polite">
+          <div class="sum-item">
+            <small>คะแนนดาวรวมทุกข้อย่อย</small>
+            <strong id="sumStars">0 / 20 ดาว</strong>
+          </div>
+          <div class="sum-item">
+            <small>คะแนนเทียบหัวข้อหลัก (เต็ม <span id="sumMaxMain">10</span>)</small>
+            <strong id="sumMainScore">0 / 10 คะแนน</strong>
+          </div>
+          <div class="sum-item">
+            <small>คิดเป็นร้อยละ</small>
+            <strong id="sumPercent">0%</strong>
+          </div>
+          <div class="sum-item">
+            <small>ผลสำเร็จเบื้องต้น</small>
+            <strong id="sumStatus" style="font-size:1.05rem">กรุณาให้ดาวให้ครบทุกข้อ</strong>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="wsGoalStatus">สรุปผลการทดสอบตามวัตถุประสงค์ *</label>
+            <select id="wsGoalStatus" required>
+              <option value="ผ่านเกณฑ์">ทำงานได้ตรงตามวัตถุประสงค์ (ผ่านเกณฑ์)</option>
+              <option value="รอแก้ไข">ยังต้องปรับแก้เพิ่มเติมบางส่วน (รอแก้ไข)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wsRemark">บันทึกผลทดสอบ / สิ่งที่ได้เรียนรู้เพิ่มเติม</label>
+            <input type="text" id="wsRemark" placeholder="เช่น ทดสอบรันผ่านครบทุกปุ่ม / ยังติดเรื่อง...">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;align-items:center">
+          <button type="submit" class="btn btn-gold" id="submitBtn">✅ ส่งผลประเมินใบงาน</button>
+          <span id="tplStatusText" style="font-size:.8rem;color:var(--muted)">กำลังโหลดเกณฑ์ใบงานจากระบบ...</span>
+        </div>
+
+        <div id="submitResult" class="result-banner" hidden></div>
+      </form>
+    </section>
+
+    <!-- STATUS REGISTRY SECTION (PDPA-SAFE: NO DETAILED SCORES OF OTHERS) -->
+    <section class="card" id="statusCard" hidden>
+      <h2>
+        <span>📋 ทะเบียนสถานะการส่งใบงานผู้เรียน</span>
+        <button type="button" class="btn btn-light" id="backToFormBtn" style="padding:.45rem .85rem;font-size:.82rem">← กลับไปหน้าให้ดาวประเมิน</button>
+      </h2>
+      <p style="margin:0 0 .85rem;font-size:.84rem;color:var(--muted)">แสดงเฉพาะรายชื่อ หัวข้อใบงาน และสถานะผลสำเร็จ (ซ่อนรายละเอียดคะแนนรายบุคคลเพื่อความเป็นส่วนตัว)</p>
+      <div class="toolbar">
+        <input type="search" id="statusSearch" placeholder="ค้นหา ชื่อ-สกุล หรือหัวข้อใบงาน...">
+        <select id="statusCourseFilter"><option value="">ทุกหลักสูตร</option></select>
+        <button type="button" class="btn btn-navy" id="refreshStatusBtn" style="padding:.5rem .9rem;font-size:.84rem">↻ โหลดล่าสุด</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>วันเวลาส่ง</th><th>หลักสูตร</th><th>ชื่อ-สกุล ผู้อบรม</th><th>หัวข้อใบงาน</th><th>สถานะผลสำเร็จ</th><th>ผู้บันทึก</th></tr></thead>
+          <tbody id="statusBody"><tr><td colspan="6" style="text-align:center;color:var(--muted);padding:1.2rem">กำลังโหลดข้อมูล...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 Coach Sam · Digital &amp; AI Academy</span>
+      <a href="index.html#home" style="color:var(--gold2);text-decoration:none">กลับหน้าหลัก ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPvKnJzBFR3BXCmtAeuOWi6ZLMu_VCIbiDwZVXsQb9W0PlnuO3uOIrvIs2iB5vsYRUAA/exec';
+    const COURSES = [
+      { code: '0920014220601', name: 'การบริหารโครงการพัฒนาซอฟต์แวร์' },
+      { code: '10120014220115', name: 'AI Assisted Coding Fundamentals พัฒนานวัตกรรมดิจิทัล' },
+      { code: '0920224190208', name: 'การเขียนโปรแกรมประมวลผลภาพและเทคโนโลยีปัญญาประดิษฐ์' },
+      { code: '0920084220103', name: 'การพัฒนาเว็ปแอปพลิเคชัน ระดับ 1' },
+      { code: '0920084220104', name: 'การพัฒนาเว็ปแอปพลิเคชัน ระดับ 2' },
+      { code: '0920084220105', name: 'การพัฒนาเว็ปแอปพลิเคชัน ระดับ 3' },
+      { code: '0920224220118', name: 'การพัฒนา Web E-Comerce ร้านค้าออนไลน์' },
+      { code: '0920224220110', name: 'การสร้างแอพพลิเคชั่นเพื่อการท่องเที่ยว' },
+      { code: '0920014220305', name: 'การออกแบบประสบการณ์ผู้ใช้และส่วนติดต่อผู้ใช้ (UX-UI)' },
+      { code: '10120014220103', name: 'การพัฒนาโปรแกรม Web Application ด้วย React' },
+      { code: '10020084220605', name: 'โปรแกรมภาษา JavaScript สำหรับการพัฒนาเว็บไซต์' },
+      { code: '10120014220610', name: 'การประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพงานเอกสารและการสื่อสาร' },
+      { code: '2220017230213', name: 'Content Marketing และ การขายออนไลน์ด้วยเทคโนโลยีปัญญาประดิษฐ์ (AI)' },
+      { code: '50200172304104', name: 'การทำธุรกิจผ่านเครือข่ายออนไลน์' },
+      { code: '0920014220605', name: 'การวิเคราะห์ข้อมูลด้วยโปรแกรม Power BI' },
+      { code: '0920014220405', name: 'การวิเคราะห์ข้อมูลด้วย Excel และ Power BI' },
+      { code: '2220017320213', name: 'เทคโนโลยีปัญญาประดิษฐ์สําหรับธุรกิจท่องเที่ยวและบริการ(AI for Hospitality and Tourism)' },
+      { code: '0920224220116', name: 'ยกระดับ การใช้ Google Application เพื่อธุรกิจ (Using of Google Application for Business)' },
+      { code: '0920014220406', name: 'การใช้ Microsoft AI Skills for Everyone (สำหรับองค์กรและภาคธุรกิจ)' },
+      { code: '10120014220801', name: 'การใช้งาน Generative AI ในองค์กรและภาคธุรกิจ' },
+      { code: '10120014220504', name: 'กฎหมายดิจิทัลสำหรับผู้ใช้งานทั่วไป' }
+    ];
+
+    const STAR_TEXTS = { 1: '1 ดาว · ต้องปรับปรุง', 2: '2 ดาว · พอใช้', 3: '3 ดาว · ปานกลาง', 4: '4 ดาว · ดี', 5: '5 ดาว · ดีมาก' };
+    let defaultCriteria = [
+      'ทดสอบการทำงานจริงแล้วได้ผลลัพธ์ตรงตามวัตถุประสงค์',
+      'ความครบถ้วนของชิ้นงานตามคำสั่งใบงาน',
+      'ความถูกต้องตามขั้นตอนและเทคนิคที่เรียน',
+      'การประยุกต์ใช้งานและการส่งงานตรงเวลา'
+    ];
+    let remoteTemplates = [];
+    let currentCriteria = defaultCriteria.slice();
+    let currentMaxScore = 10;
+    let currentStars = [];
+    let statusRows = [];
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    (function initCourses() {
+      const sel = document.getElementById('wsCourse');
+      const fil = document.getElementById('statusCourseFilter');
+      const opts = COURSES.map(c => `<option value="${esc(c.code)}">${esc(c.code)} · ${esc(c.name)}</option>`).join('');
+      sel.innerHTML = '<option value="">-- เลือกหลักสูตรหลัก --</option>' + opts + '<option value="CUSTOM">CUSTOM · หลักสูตรอื่นๆ</option>';
+      fil.innerHTML = '<option value="">ทุกหลักสูตร</option>' + opts + '<option value="CUSTOM">CUSTOM</option>';
+
+      const params = new URLSearchParams(location.search);
+      const qCourse = params.get('course');
+      if (qCourse && COURSES.some(c => c.code === qCourse)) {
+        sel.value = qCourse;
+      } else {
+        sel.value = COURSES[1].code;
+      }
+      sel.addEventListener('change', refreshTemplateOptions);
+    })();
+
+    function refreshTemplateOptions() {
+      const code = document.getElementById('wsCourse').value;
+      const sel = document.getElementById('wsTemplateSelect');
+      const matched = remoteTemplates.filter(t => !code || t.code === code || t.code === 'CUSTOM');
+      let html = matched.map(t => `<option value="${esc(t.id)}">${esc(t.title)} (เต็ม ${t.maxScore} คะแนน)</option>`).join('');
+      html += '<option value="__DEFAULT__">ใบงานประเมินผลตามวัตถุประสงค์หลักสูตร (มาตรฐาน 10 คะแนน)</option>';
+      html += '<option value="__CUSTOM__">ระบุชื่อหัวข้อใบงานเอง...</option>';
+      sel.innerHTML = html;
+      applySelectedTemplate();
+    }
+
+    function applySelectedTemplate() {
+      const val = document.getElementById('wsTemplateSelect').value;
+      const customWrap = document.getElementById('customTitleWrap');
+      if (val === '__CUSTOM__') {
+        customWrap.hidden = false;
+        currentCriteria = defaultCriteria.slice();
+        currentMaxScore = 10;
+      } else if (val === '__DEFAULT__') {
+        customWrap.hidden = true;
+        currentCriteria = defaultCriteria.slice();
+        currentMaxScore = 10;
+      } else {
+        customWrap.hidden = true;
+        const tpl = remoteTemplates.find(t => t.id === val);
+        currentCriteria = (tpl && tpl.criteria && tpl.criteria.length) ? tpl.criteria.slice() : defaultCriteria.slice();
+        currentMaxScore = tpl ? Math.max(1, Number(tpl.maxScore) || 10) : 10;
+      }
+      currentStars = currentCriteria.map(() => 0);
+      renderCriteriaStars();
+    }
+
+    document.getElementById('wsTemplateSelect').addEventListener('change', applySelectedTemplate);
+
+    function renderCriteriaStars() {
+      const box = document.getElementById('criteriaList');
+      box.innerHTML = currentCriteria.map((label, idx) => {
+        const val = currentStars[idx] || 0;
+        return `
+          <div class="crit-item">
+            <div class="crit-title">${idx + 1}. ${esc(label)}<span class="crit-sub">คลิกให้ดาว 1–5 ดาวตามผลการทำงานจริง</span></div>
+            <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap">
+              <div class="stars-wrap" role="group" aria-label="ให้คะแนนข้อ ${idx + 1}">
+                ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star-btn ${val >= n ? 'on' : ''}" onclick="setStar(${idx},${n})" aria-label="${n} ดาว">★</button>`).join('')}
+              </div>
+              <span class="star-label" id="starLbl${idx}">${val ? STAR_TEXTS[val] : 'ยังไม่ได้เลือก'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateScoreSummary();
+    }
+
+    window.setStar = function (idx, starVal) {
+      currentStars[idx] = starVal;
+      renderCriteriaStars();
+    };
+
+    function updateScoreSummary() {
+      const totalStars = currentStars.reduce((a, b) => a + (b || 0), 0);
+      const maxStars = Math.max(5, currentCriteria.length * 5);
+      const allRated = currentStars.length > 0 && currentStars.every(v => v >= 1);
+      const mainScore = Number(((totalStars / maxStars) * currentMaxScore).toFixed(2));
+      const pct = Number(((totalStars / maxStars) * 100).toFixed(1));
+
+      document.getElementById('sumStars').textContent = `${totalStars} / ${maxStars} ดาว`;
+      document.getElementById('sumMaxMain').textContent = currentMaxScore;
+      document.getElementById('sumMainScore').textContent = `${mainScore} / ${currentMaxScore} คะแนน`;
+      document.getElementById('sumPercent').textContent = `${pct}%`;
+
+      const statusEl = document.getElementById('sumStatus');
+      if (!allRated) {
+        statusEl.textContent = 'กรุณาให้ดาวให้ครบทุกข้อ';
+        statusEl.style.color = 'var(--muted)';
+      } else if (pct >= 70) {
+        statusEl.textContent = 'ตรงตามวัตถุประสงค์ (ผ่านเกณฑ์)';
+        statusEl.style.color = 'var(--ok)';
+        document.getElementById('wsGoalStatus').value = 'ผ่านเกณฑ์';
+      } else {
+        statusEl.textContent = 'ควรปรับปรุงเพิ่มเติม';
+        statusEl.style.color = 'var(--warn)';
+        document.getElementById('wsGoalStatus').value = 'รอแก้ไข';
+      }
+    }
+
+    async function loadTemplates() {
+      const st = document.getElementById('tplStatusText');
+      try {
+        const res = await fetch(ENDPOINT + '?action=worksheet_templates');
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.defaultCriteria) && data.defaultCriteria.length) {
+            defaultCriteria = data.defaultCriteria;
+          }
+          remoteTemplates = Array.isArray(data.templates) ? data.templates : [];
+          st.textContent = remoteTemplates.length
+            ? `เชื่อมต่อระบบแล้ว (พบ ${remoteTemplates.length} เกณฑ์ใบงาน)`
+            : 'เชื่อมต่อระบบแล้ว (ใช้เกณฑ์มาตรฐาน 4 ข้อย่อย)';
+        }
+      } catch (e) {
+        st.textContent = 'ใช้เกณฑ์มาตรฐาน 4 ข้อย่อย (ออฟไลน์)';
+      }
+      refreshTemplateOptions();
+    }
+
+    document.getElementById('wsSelfForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const resBox = document.getElementById('submitResult');
+      resBox.hidden = true;
+      resBox.className = 'result-banner';
+
+      if (currentStars.some(v => !v || v < 1)) {
+        resBox.hidden = false;
+        resBox.className = 'result-banner err';
+        resBox.textContent = 'กรุณากดให้คะแนนดาว (1–5 ดาว) ให้ครบทุกหัวข้อย่อยก่อนส่งครับ';
+        return;
+      }
+
+      const code = document.getElementById('wsCourse').value;
+      const foundCourse = COURSES.find(c => c.code === code);
+      const tplVal = document.getElementById('wsTemplateSelect').value;
+      let worksheetTitle = '';
+      if (tplVal === '__CUSTOM__') {
+        worksheetTitle = document.getElementById('wsCustomTitle').value.trim();
+      } else if (tplVal === '__DEFAULT__') {
+        worksheetTitle = 'ใบงานประเมินผลตามวัตถุประสงค์หลักสูตร';
+      } else {
+        const tpl = remoteTemplates.find(t => t.id === tplVal);
+        worksheetTitle = tpl ? tpl.title : 'ใบงานประเมินผลตามวัตถุประสงค์หลักสูตร';
+      }
+      if (!worksheetTitle) {
+        resBox.hidden = false;
+        resBox.className = 'result-banner err';
+        resBox.textContent = 'กรุณาระบุชื่อหัวข้อใบงาน';
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      const payload = {
+        formType: 'worksheet_self_eval',
+        responseMode: 'json',
+        requestId: 'SELF-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+        courseCode: code || 'CUSTOM',
+        courseName: foundCourse ? foundCourse.name : 'หลักสูตรอื่นๆ',
+        worksheetTitle: worksheetTitle,
+        learnerName: document.getElementById('wsLearnerName').value.trim(),
+        stars: currentStars.slice(),
+        maxScore: currentMaxScore,
+        resultStatus: document.getElementById('wsGoalStatus').value,
+        remark: document.getElementById('wsRemark').value.trim()
+      };
+
+      try {
+        const r = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await r.json();
+        if (!data || !data.ok) throw new Error((data && data.message) || 'ไม่สามารถบันทึกข้อมูลได้');
+
+        resBox.hidden = false;
+        resBox.innerHTML = `<strong>บันทึกผลประเมินเรียบร้อยแล้ว!</strong><br>
+          ผู้อบรม: <strong>${esc(payload.learnerName)}</strong> · ใบงาน: <strong>${esc(worksheetTitle)}</strong><br>
+          คะแนนที่ได้: <strong>${data.totalScore} / ${data.maxScore} คะแนน (${data.percent}%)</strong> · รวม ${data.starSum}/${data.starMax} ดาว · สถานะ: <strong>${esc(data.resultStatus)}</strong>`;
+        currentStars = currentCriteria.map(() => 0);
+        document.getElementById('wsRemark').value = '';
+        renderCriteriaStars();
+      } catch (err) {
+        resBox.hidden = false;
+        resBox.className = 'result-banner err';
+        resBox.textContent = 'เกิดข้อผิดพลาด: ' + (err.message || err);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function loadStatusRegistry() {
+      const tb = document.getElementById('statusBody');
+      tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:1.2rem">กำลังโหลดข้อมูล...</td></tr>';
+      try {
+        const res = await fetch(ENDPOINT + '?action=worksheet_status');
+        const data = await res.json();
+        statusRows = (data && data.ok && Array.isArray(data.rows)) ? data.rows : [];
+        renderStatusTable();
+      } catch (e) {
+        tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#b42318;padding:1.2rem">โหลดข้อมูลไม่สำเร็จ กรุณากดลองใหม่อีกครั้ง</td></tr>';
+      }
+    }
+
+    function renderStatusTable() {
+      const q = document.getElementById('statusSearch').value.trim().toLowerCase();
+      const code = document.getElementById('statusCourseFilter').value;
+      const list = statusRows.filter(r => (!code || r.code === code) && (!q || `${r.learnerName} ${r.worksheetTitle} ${r.courseName} ${r.code}`.toLowerCase().includes(q)));
+      const tb = document.getElementById('statusBody');
+      if (!list.length) {
+        tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:1.2rem">ไม่พบรายการส่งใบงาน</td></tr>';
+        return;
+      }
+      tb.innerHTML = list.map(r => {
+        const cls = r.resultStatus === 'ผ่านเกณฑ์' ? 'badge-ok' : 'badge-warn';
+        return `
+          <tr>
+            <td style="white-space:nowrap">${esc(r.checkedAt || '-')}</td>
+            <td><strong>${esc(r.code)}</strong><div style="font-size:.76rem;color:var(--muted)">${esc(r.courseName || '')}</div></td>
+            <td><strong>${esc(r.learnerName)}</strong></td>
+            <td>${esc(r.worksheetTitle)}</td>
+            <td><span class="badge ${cls}">${esc(r.resultStatus)}</span></td>
+            <td style="font-size:.78rem;color:var(--muted)">${esc(r.checkerName || '-')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('toggleStatusBtn').addEventListener('click', () => {
+      document.getElementById('evalFormCard').hidden = true;
+      document.getElementById('statusCard').hidden = false;
+      loadStatusRegistry();
+    });
+    document.getElementById('backToFormBtn').addEventListener('click', () => {
+      document.getElementById('statusCard').hidden = true;
+      document.getElementById('evalFormCard').hidden = false;
+    });
+    document.getElementById('refreshStatusBtn').addEventListener('click', loadStatusRegistry);
+    document.getElementById('statusSearch').addEventListener('input', renderStatusTable);
+    document.getElementById('statusCourseFilter').addEventListener('change', renderStatusTable);
+
+    loadTemplates();
+  </script>
+</body>
+
+</html>
